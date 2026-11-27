@@ -25,31 +25,6 @@ A personal portfolio with a private admin panel. Everything on the public site (
 
 **Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · Lenis · WebGL (hand-written shader) · libSQL/SQLite · Vercel Blob (optional, for uploads in production)
 
-## Deploy (free): Vercel + Turso
-
-The local SQLite file won't persist on Vercel, so production uses [Turso](https://turso.tech) (hosted SQLite, same driver, free tier).
-
-1. **Database:** create a Turso database and get its URL and an auth token:
-   ```bash
-   turso db create portfolio
-   turso db show portfolio --url
-   turso db tokens create portfolio
-   ```
-2. **Push this repo to GitHub**, then import it at [vercel.com/new](https://vercel.com/new).
-3. **Environment variables** in Vercel → Settings → Environment Variables:
-   | Name | Value |
-   |---|---|
-   | `ADMIN_PASSWORD` | a strong password |
-   | `SESSION_SECRET` | `openssl rand -hex 32` |
-   | `DATABASE_URL` | `libsql://…` from step 1 |
-   | `DATABASE_AUTH_TOKEN` | token from step 1 |
-   | `NEXT_PUBLIC_SITE_URL` | `https://your-domain.com` |
-4. **Uploads (optional):** in Vercel → Storage, create a **Blob** store and connect it to the project. That adds `BLOB_READ_WRITE_TOKEN` automatically. Without it, paste image/résumé URLs instead of uploading.
-5. **Deploy.** Tables and sample content are created on the first visit. Go to `/admin` and make it yours.
-6. **Custom domain:** Vercel → Settings → Domains.
-
-Any Node host works too (Railway, Render, Fly.io, a VPS): set the same variables and run `npm run build && npm start`. On a host with a persistent disk you can keep `DATABASE_URL=file:data/portfolio.db` and skip Turso and Blob.
-
 ## Design notes
 
 - **Hero:** a domain-warped fBm fragment shader that drifts toward your cursor and fades out as you scroll; falls back to a CSS gradient without WebGL.
