@@ -1,5 +1,7 @@
 # Portfolio
 
+**Live:** https://abhinavchitturi.vercel.app · pushes to `main` deploy automatically on Vercel.
+
 A personal portfolio with a private admin panel. Everything on the public site (your profile, projects, achievements, experience, résumé, links and skills) is stored in a database and edited from `/admin`. No code changes needed.
 
 **Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · Lenis · WebGL (hand-written shader) · libSQL/SQLite · Vercel Blob (optional, for uploads in production)
