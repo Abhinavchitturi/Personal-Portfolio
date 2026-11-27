@@ -1,0 +1,11 @@
+# Never upload local data or secrets
+data/
+.env
+.env*.local
+.claude/
+scripts/
+*.db
+!db/snapshot.db
+*.db-*
+public/uploads/*
+!public/uploads/.gitkeep
