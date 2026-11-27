@@ -2,8 +2,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 
-const ALLOWED = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif", "image/svg+xml", "application/pdf", "video/mp4", "video/webm", "video/quicktime"]);
-const MAX = 200 * 1024 * 1024;
+export const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif", "image/svg+xml", "application/pdf", "video/mp4", "video/webm", "video/quicktime"];
+const ALLOWED = new Set(ALLOWED_TYPES);
+export const MAX_UPLOAD_BYTES = 200 * 1024 * 1024;
+const MAX = MAX_UPLOAD_BYTES;
 
 /**
  * Stores an uploaded file and returns its public URL.

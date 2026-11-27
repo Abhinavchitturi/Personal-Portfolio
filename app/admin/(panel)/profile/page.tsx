@@ -2,6 +2,7 @@ import { getProfile } from "@/lib/queries";
 import { saveProfile } from "../../actions";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { Check, Field, PageHeader, Section } from "@/components/admin/Field";
+import { UploadInput } from "@/components/admin/UploadInput";
 
 export default async function ProfilePage() {
   const p = await getProfile();
@@ -29,15 +30,15 @@ export default async function ProfilePage() {
 
         <Section title="Résumé & photos">
           <Field label="Résumé PDF — upload" hint={p.resume_url ? `Current: ${p.resume_url}` : "No résumé yet"}>
-            <input type="file" name="resume_file" accept="application/pdf" className="field" />
+            <UploadInput name="resume_file" target="resume_url" accept="application/pdf" />
           </Field>
           <Field label="…or résumé URL"><input name="resume_url" defaultValue={p.resume_url} className="field" placeholder="https://…" /></Field>
           <Field label="Photo — upload" hint={p.avatar_url ? `Current: ${p.avatar_url}` : "Optional"}>
-            <input type="file" name="avatar_file" accept="image/*" className="field" />
+            <UploadInput name="avatar_file" target="avatar_url" accept="image/*" />
           </Field>
           <Field label="…or photo URL"><input name="avatar_url" defaultValue={p.avatar_url} className="field" placeholder="https://…" /></Field>
           <Field label="Home page photo — upload" hint={p.hero_image_url ? `Current: ${p.hero_image_url}` : "Shown next to your name on the home page"}>
-            <input type="file" name="hero_file" accept="image/*" className="field" />
+            <UploadInput name="hero_file" target="hero_image_url" accept="image/*" />
           </Field>
           <Field label="…or home page photo URL"><input name="hero_image_url" defaultValue={p.hero_image_url} className="field" placeholder="https://…" /></Field>
         </Section>

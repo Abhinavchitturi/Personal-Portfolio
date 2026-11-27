@@ -2,6 +2,7 @@ import { saveAchievement } from "@/app/admin/actions";
 import { ACHIEVEMENT_CATEGORIES, type Achievement } from "@/lib/types";
 import { ActionForm } from "./ActionForm";
 import { Check, Field, Section } from "./Field";
+import { UploadInput } from "@/components/admin/UploadInput";
 
 export function AchievementForm({ a }: { a?: Achievement }) {
   return (
@@ -18,7 +19,7 @@ export function AchievementForm({ a }: { a?: Achievement }) {
         </Field>
         <Field label="Link (certificate, article…)"><input name="url" defaultValue={a?.url} className="field" /></Field>
         <Field label="Photo — upload" hint={a?.image_url ? `Current: ${a.image_url}` : "Optional. Shown when this is the spotlight."}>
-          <input type="file" name="image_file" accept="image/*" className="field" />
+          <UploadInput name="image_file" target="image_url" accept="image/*" />
         </Field>
         <Field label="…or photo URL"><input name="image_url" defaultValue={a?.image_url} className="field" /></Field>
         <Field label="Description" className="md:col-span-2">

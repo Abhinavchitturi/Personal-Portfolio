@@ -2,6 +2,7 @@ import { saveProject } from "@/app/admin/actions";
 import { PROJECT_CATEGORIES, type Project } from "@/lib/types";
 import { ActionForm } from "./ActionForm";
 import { Check, Field, Section } from "./Field";
+import { UploadInput } from "@/components/admin/UploadInput";
 
 export function ProjectForm({ p }: { p?: Project }) {
   return (
@@ -32,7 +33,7 @@ export function ProjectForm({ p }: { p?: Project }) {
       </Section>
       <Section title="Visuals & links">
         <Field label="Cover image — upload" hint={p?.cover_url ? `Current: ${p.cover_url}` : "Optional. Without one, a generative cover is drawn from the accent colour."}>
-          <input type="file" name="cover_file" accept="image/*" className="field" />
+          <UploadInput name="cover_file" target="cover_url" accept="image/*" />
         </Field>
         <Field label="…or cover image URL"><input name="cover_url" defaultValue={p?.cover_url} className="field" /></Field>
         <Field label="Accent colour"><input type="color" name="accent" defaultValue={p?.accent ?? "#7c5cff"} className="field" /></Field>
@@ -40,7 +41,7 @@ export function ProjectForm({ p }: { p?: Project }) {
         <Field label="Source code URL"><input name="repo_url" defaultValue={p?.repo_url} className="field" placeholder="https://github.com/…" /></Field>
         <Field label="Live demo URL"><input name="live_url" defaultValue={p?.live_url} className="field" placeholder="https://…" /></Field>
         <Field label="Demo video — upload" hint={p?.demo_url ? `Current demo: ${p.demo_url}` : "MP4/WebM. Plays on the project page and previews on hover."}>
-          <input type="file" name="demo_file" accept="video/*" className="field" />
+          <UploadInput name="demo_file" target="demo_url" accept="video/*" />
         </Field>
         <Field label="…or demo URL" hint="A video file, a YouTube/Vimeo link, or a live website to embed">
           <input name="demo_url" defaultValue={p?.demo_url} className="field" placeholder="https://youtu.be/… or https://my-app.vercel.app" />
@@ -49,7 +50,7 @@ export function ProjectForm({ p }: { p?: Project }) {
           <input name="demo_poster" defaultValue={p?.demo_poster} className="field" />
         </Field>
         <Field label="Screenshots — upload" hint="Pick several at once. Added to the gallery on the project page." className="md:col-span-2">
-          <input type="file" name="gallery_files" accept="image/*" multiple className="field" />
+          <UploadInput name="gallery_files" target="gallery" accept="image/*" multiple />
         </Field>
         <Field label="Screenshot gallery" hint="One image URL per line, in order. Delete a line to remove it." className="md:col-span-2">
           <textarea name="gallery" defaultValue={p?.gallery.join("\n")} className="field font-mono text-sm" />
