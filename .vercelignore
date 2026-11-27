@@ -9,3 +9,4 @@ scripts/
 *.db-*
 public/uploads/*
 !public/uploads/.gitkeep
+docs/

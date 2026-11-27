@@ -1,6 +1,25 @@
-# Portfolio
+# Abhinav Chitturi · Portfolio
 
-**Live:** https://abhinavchitturi.vercel.app · pushes to `main` deploy automatically on Vercel.
+**🌐 Live: [abhinavchitturi.vercel.app](https://abhinavchitturi.vercel.app)**
+
+My personal portfolio: projects, achievements, travels and a bit about me. Pushes to `main` deploy automatically on Vercel.
+
+[![Home page](docs/screenshots/home.jpg)](https://abhinavchitturi.vercel.app)
+
+## Screenshots
+
+| | |
+|---|---|
+| **Selected work** | **Every project, with covers** |
+| [![Featured work](docs/screenshots/work.jpg)](https://abhinavchitturi.vercel.app) | [![All projects](docs/screenshots/projects.jpg)](https://abhinavchitturi.vercel.app/projects) |
+| **Project pages with screen galleries** | **Achievements** |
+| [![Chalk project page](docs/screenshots/project.jpg)](https://abhinavchitturi.vercel.app/projects/chalk) | [![Achievements spotlight](docs/screenshots/achievements.jpg)](https://abhinavchitturi.vercel.app/achievements) |
+| **Beyond the code** | **Places I've been** |
+| [![Interests](docs/screenshots/interests.jpg)](https://abhinavchitturi.vercel.app) | [![Travel maps](docs/screenshots/places.jpg)](https://abhinavchitturi.vercel.app) |
+| **About** | **On a phone** |
+| [![About page](docs/screenshots/about.jpg)](https://abhinavchitturi.vercel.app/about) | <img src="docs/screenshots/mobile.jpg" alt="Home page on a phone" width="260"> |
+
+## About this project
 
 A personal portfolio with a private admin panel. Everything on the public site (your profile, projects, achievements, experience, résumé, links and skills) is stored in a database and edited from `/admin`. No code changes needed.
 
