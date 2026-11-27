@@ -25,37 +25,6 @@ A personal portfolio with a private admin panel. Everything on the public site (
 
 **Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · Lenis · WebGL (hand-written shader) · libSQL/SQLite · Vercel Blob (optional, for uploads in production)
 
-## Run it locally
-
-```bash
-npm install
-cp .env.example .env.local   # then set ADMIN_PASSWORD and SESSION_SECRET
-npm run dev
-```
-
-- Site: http://localhost:3000
-- Admin: http://localhost:3000/admin (log in with `ADMIN_PASSWORD`)
-
-On first request the database (`data/portfolio.db`) is created and filled with **sample content**. Replace it all from the admin panel. `npm run db:reset` wipes it and re-seeds the samples.
-
-Generate a session secret with `openssl rand -hex 32`.
-
-## What's where
-
-| Path | What it is |
-|---|---|
-| `app/(site)/` | Public pages: home, `/projects`, `/projects/[slug]`, `/achievements`, `/about` |
-| `app/admin/` | Admin login + panel (profile, projects, achievements, experience) |
-| `app/admin/actions.ts` | All writes (server actions, validated with zod, admin-only) |
-| `lib/schema.ts` | Tables + sample seed content |
-| `lib/queries.ts` | All reads |
-| `lib/auth.ts` | Password login → signed, httpOnly session cookie |
-| `lib/upload.ts` | Image/PDF uploads (local folder in dev, Vercel Blob in prod) |
-| `components/site/` | Shader hero, cursor, smooth scroll, ⌘K palette, motion primitives |
-
-### Writing text in the admin
-Bio and project write-ups support a tiny format: a blank line starts a new paragraph, `- ` starts a bullet, `## ` starts a heading.
-
 ## Deploy (free): Vercel + Turso
 
 The local SQLite file won't persist on Vercel, so production uses [Turso](https://turso.tech) (hosted SQLite, same driver, free tier).
