@@ -314,13 +314,23 @@ export const PROJECTS: P[] = [
   {
     slug: "customer-segmentation",
     title: "Adaptive Customer Segmentation",
-    summary: "Density-based clustering that finds customer groups on its own: no K to pick, automatic tuning, outliers stripped out.",
-    description: `Finds customer groups on its own, without guessing how many there should be.
+    summary: "Give it a list of customers and it finds the natural groups by itself. Nobody has to tell it how many groups to look for.",
+    description: `Picture 200 shoppers standing in a big hall, placed by how much they earn and how much they spend. You would spot the crowds in seconds: big spenders huddled in one corner, careful savers in another, a few loners scattered in between. This project teaches a computer to see those crowds the same way, with no hints from a person.
 
-- Grid-searches the clustering hyperparameters to pick the best first pass automatically
-- Strips out the outliers that pass finds, then re-clusters until the groups settle
-- Segments 200 mall customers by income and spending score into groups you can actually market to
-- Avoids K-Means' fixed cluster count and DBSCAN's fragile parameter tuning`,
+## Why that is hard
+
+The usual tools need a person to do part of the thinking. The most popular one, K-Means, has to be told up front how many groups exist, which is exactly what you were trying to find out. Another, DBSCAN, makes you guess how close people must stand to count as a crowd, and one wrong guess either merges everyone into one blob or calls everyone a loner.
+
+## What I built
+
+- It finds the centre of each crowd on its own. For every customer it measures how busy their neighbourhood is, widening its view step by step until it stops finding more people. The busiest spots that sit far from other busy spots become group centres, and everyone else joins the group of their nearest busier neighbour.
+- It tunes itself. Instead of me guessing the settings, it tries many combinations and keeps the one whose groups are the tightest and the most clearly separated, scored with a standard quality measure (the silhouette score).
+- It sets the odd ones out aside, then looks again. Unusual customers are removed first so they cannot blur the picture, then it re-examines everyone else more closely and catches smaller groups that a single pass would miss.
+- It keeps the answer usable. Groups that are too tiny are folded away, and if there are too many groups the closest ones are merged, so a marketing team ends up with a handful of segments it can actually act on.
+
+## What you are looking at
+
+In the chart, every dot is one customer and each colour is a group the program found by itself, such as high earners who spend a lot, or high earners who barely spend. A shop can then talk to each group differently: offers for one, premium launches for another. It is not tied to shops either. Give it any spreadsheet with two number columns and it does the same job.`,
     category: "personal",
     role: "Builder",
     tags: ["Python", "Unsupervised ML", "Clustering"],

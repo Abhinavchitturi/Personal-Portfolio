@@ -5,6 +5,7 @@ import { getProjectBySlug, getProjects } from "@/lib/queries";
 import { ProjectCover } from "@/components/site/ProjectCover";
 import { Magnetic, Reveal, SplitWords } from "@/components/site/Motion";
 import { RoleDetails } from "@/components/site/RoleDetails";
+import { Prose } from "@/components/site/Prose";
 import { DemoPlayer } from "@/components/site/DemoPlayer";
 import { Gallery } from "@/components/site/Gallery";
 import { demoKind } from "@/components/site/demo";
@@ -114,7 +115,12 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </aside>
         <Reveal className="md:col-span-8">
-          <RoleDetails text={p.description || p.summary} className="text-lg leading-relaxed md:text-xl" />
+          {/\n\s*\n[\s\S]*\n\s*\n/.test(p.description) || p.description.includes("## ") ? (
+            // Longer write-ups with paragraphs and headings keep their structure.
+            <Prose text={p.description} className="text-lg text-fg/80 md:text-xl [&>p:first-child]:text-[1.15em] [&>p:first-child]:font-medium [&>p:first-child]:leading-snug [&>p:first-child]:text-fg" />
+          ) : (
+            <RoleDetails text={p.description || p.summary} className="text-lg leading-relaxed md:text-xl" />
+          )}
         </Reveal>
       </section>
 
