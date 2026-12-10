@@ -26,7 +26,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <SmoothScroll />
       <Cursor />
       <div className="grain" aria-hidden />
-      <Nav name={profile.name} resumeUrl={profile.resume_url} />
+      <Nav
+        name={profile.name}
+        resumeUrl={profile.resume_url}
+        links={profile.socials.filter((s) => /linkedin|github/i.test(s.label + s.url)).sort((a, b) => Number(/linkedin/i.test(b.label + b.url)) - Number(/linkedin/i.test(a.label + a.url)))}
+      />
       <CommandPalette items={items} />
       {children}
       <Footer profile={profile} />

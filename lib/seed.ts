@@ -506,7 +506,7 @@ export async function seedDatabase(c: Client) {
 
   await c.execute({
     sql: `INSERT INTO profile (id, name, role, tagline, bio, location, email, resume_url, avatar_url, hero_image_url, available, status_text, socials, skills, interests, places)
-          VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?)`,
+          VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?)`,
     args: [
       "Abhinav Chitturi",
       "Software Engineer · AI & Backend",
