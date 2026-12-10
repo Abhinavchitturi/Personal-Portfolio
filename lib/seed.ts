@@ -517,7 +517,7 @@ export async function seedDatabase(c: Client) {
       "/resume.pdf",
       "/images/abhinav-graduation.jpg",
       "/images/abhinav-suit.jpg",
-      "Open to SDE & AI engineering roles",
+      "Placed at Hitachi Digital",
       JSON.stringify(socials),
       JSON.stringify(skills),
       JSON.stringify(interests),
