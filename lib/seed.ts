@@ -167,13 +167,13 @@ You get the convenience of an AI assistant for your most private papers without 
   {
     slug: "agriintel",
     title: "AgriIntel",
-    summary: "An AI helper for Indian farmers. Ask about your crops in your own language, or send a photo of a sick plant, and get an answer in under a second. It's live, so try it above.",
+    summary: "An AI helper for Indian farmers. Ask about your crops, weather or soil in your own language and get an answer in under a second. It's live, so try it above.",
     description: `A farmer with a question about a crop disease or the right time to sow often has nobody to ask, and most help online is in English. AgriIntel is an AI assistant built for them, made for the Capital One hackathon. It's live, so you can try it above.
 
 ## What I built
 
-- Ask any farming question and get an answer in under a second, using very fast AI hardware with four levels of AI to choose from.
-- Take a photo of a sick plant and it tells you what is likely wrong.
+- Ask any farming question and get an answer in under a second, thanks to very fast AI hardware.
+- Choose from four AI helpers, from a quick free one for everyday questions to a deep thinker for tricky crop and soil problems.
 - Answers come from a library of trusted crop knowledge, not just the AI's memory, and include the live weather where you are.
 - It speaks 8 Indian languages. English and Hindi are free, and 6 regional languages come with Pro.
 - Free and Pro limits are enforced on the server, and each farmer's data is kept private from everyone else.
@@ -182,6 +182,7 @@ You get the convenience of an AI assistant for your most private papers without 
 ## Why it matters
 
 It puts an expert adviser in a farmer's pocket, in their own language, at the moment they need one.`,
+    gallery: ["/images/agriintel/1-live-demo.jpg", "/images/agriintel/2-pricing.jpg", "/images/agriintel/3-sign-in.jpg", "/images/agriintel/4-phone.jpg"],
     category: "hackathon",
     role: "Builder",
     tags: ["Next.js", "TypeScript", "FastAPI", "Groq", "FAISS", "Supabase", "Docker"],
