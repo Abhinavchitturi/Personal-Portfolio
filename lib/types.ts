@@ -51,7 +51,7 @@ export type Project = {
   sort_order: number;
 };
 
-export const ACHIEVEMENT_CATEGORIES = ["award", "sports", "hackathon", "certification", "academic", "publication", "other"] as const;
+export const ACHIEVEMENT_CATEGORIES = ["career", "award", "sports", "hackathon", "certification", "academic", "publication", "other"] as const;
 
 export type Achievement = {
   id: number;
