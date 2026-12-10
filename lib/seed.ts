@@ -71,15 +71,23 @@ export const PROJECTS: P[] = [
   {
     slug: "resolveiq",
     title: "ResolveIQ",
-    summary: "An AI investigation workbench for PayPal's dispute team. Every finding is cited, and a second AI checks every decision.",
-    description: `Built for the PayPal AI Hackathon: an AI workbench for PayPal's dispute investigators. It's a prototype, not an official PayPal product.
+    summary: "When someone says \"I paid but never got my order\", a person at PayPal has to work out who is right. ResolveIQ is the assistant I built to help them do it faster and fairer.",
+    description: `When you dispute a payment, an investigator at PayPal has to decide who is telling the truth. To do that they dig through the payment, the order, the courier's tracking and messages from both sides, usually spread across several different tools. It is slow, and it is easy to miss something.
 
-- Puts the payment, order, carrier tracking and both sides' messages on one screen, so investigators stop jumping between tools
-- Pulls live PayPal disputes in within seconds through webhooks, with a poll every 10 seconds as a safety net
-- Writes a Gemini case brief where every finding links back to its source record, and flags the evidence that's missing
-- Drafts evidence requests to the buyer and seller straight from the case records
-- Has a second AI review every human ruling against the evidence before it goes back to PayPal and the refund lands
-- Routes each case to the least-loaded investigator, escalates anything over USD 1,000 to a manager, and learns from managers' overturns`,
+## What I built
+
+For the PayPal AI Hackathon I built ResolveIQ, a workbench that does the digging for them. It is a prototype, not an official PayPal product.
+
+- Everything on one screen. The payment, order, tracking and both sides' messages sit together, so nobody jumps between tools.
+- New cases arrive by themselves within seconds, with a check every 10 seconds as a safety net in case one slips through.
+- An AI writes a short case summary, and every claim in it links back to the exact record it came from, so the investigator can check it in one click. It also points out which evidence is missing.
+- It drafts the messages asking the buyer or seller for that missing evidence.
+- A second AI double-checks every human decision against the evidence before the refund goes out, catching mistakes before they reach a customer.
+- Cases are shared out to whoever is least busy, anything over USD 1,000 goes to a manager, and the system learns from the decisions managers overturn.
+
+## Why it matters
+
+The AI never gets the final say. It does the reading and the paperwork, shows its sources, and checks the human's work, so decisions are faster but still made by a person.`,
     category: "hackathon",
     role: "Builder",
     tags: ["Python", "Gemini", "PayPal API", "AG Grid", "Webhooks"],
@@ -96,14 +104,22 @@ export const PROJECTS: P[] = [
   {
     slug: "phonebridge",
     title: "PhoneBridge",
-    summary: "Phone Link for Mac and Android. Calls, SMS, notifications, clipboard, files and screen mirroring over Wi-Fi, end-to-end encrypted, no servers.",
-    description: `Phone Link for Mac and Android, with no server in the middle.
+    summary: "Your Android phone and your Mac, working as one: calls, texts, photos and even the phone's screen, straight over your home Wi-Fi.",
+    description: `iPhone owners get calls, texts and copy-paste between phone and Mac for free. Android owners with a Mac get nothing. The apps that try usually send your messages through someone else's servers. PhoneBridge connects the two directly, with no company in the middle.
 
-- Syncs calls, SMS, notifications with inline reply, clipboard and files between a Swift menu-bar app and a Kotlin Android app over Wi-Fi
-- Streams the phone screen in H.264 and mirrors individual Android apps onto the Mac
-- Encrypts every connection end to end with X25519 and AES-256-GCM, using fresh keys each time for forward secrecy
-- Pairs in seconds with Bonjour discovery and a 6-digit code
-- Locks the Mac when your phone walks away (Bluetooth LE proximity), and an opt-in intruder guard photographs anyone who unlocks it and alerts your phone`,
+## What I built
+
+A Mac app that lives in the menu bar and an Android app that talk to each other over your Wi-Fi.
+
+- Take calls, read and reply to texts and notifications, copy on one device and paste on the other, and send files both ways.
+- See and control your phone's screen on the Mac, or open a single Android app in its own Mac window.
+- Everything is locked with end-to-end encryption, and fresh keys are made for every connection, so even a recorded session can't be unlocked later.
+- Pairing takes seconds: the devices find each other on the network and you type a 6-digit code.
+- Your Mac locks itself when your phone walks away. An optional guard takes a photo of anyone who unlocks it and alerts your phone.
+
+## Why it matters
+
+It works like Apple's own Continuity, but for Android, and your messages never touch a server, not even mine.`,
     category: "personal",
     role: "Solo build",
     tags: ["Swift", "Kotlin", "X25519", "AES-256-GCM", "Bonjour", "scrcpy"],
@@ -120,14 +136,21 @@ export const PROJECTS: P[] = [
   {
     slug: "document-vault",
     title: "Document Vault",
-    summary: "Ask questions about your insurance, warranty and ID papers in plain English. Local RAG with cited pages. Nothing leaves your machine.",
-    description: `Ask questions about your insurance, warranty and ID papers, and nothing ever leaves your machine.
+    summary: "Ask your own documents questions in plain English, like \"When does my car insurance expire?\", and get the answer with the exact page. Nothing ever leaves your computer.",
+    description: `Insurance policies, warranties and ID papers are long, boring and hard to search. When you need one answer, such as "Is water damage covered?", you end up reading 40 pages. Document Vault lets you just ask.
 
-- Answers in plain English with page-level citations, running fully local on Ollama and Arctic Embed
-- Hits Recall@1 of 1.00 (vs 0.91 for vector-only search) on a 32-query test set by fusing FAISS and BM25 with Reciprocal Rank Fusion
-- Reads scanned documents with Tesseract OCR in English and Hindi, and pulls out expiry dates automatically
-- Encrypts everything at rest with AES-256-GCM, behind passkey sign-in
-- Comes as a Next.js web app and a Flutter mobile app`,
+## What I built
+
+- Ask a question in plain English and get a plain answer, with the page it came from so you can check it yourself.
+- The AI runs entirely on your own computer. Your private documents are never uploaded anywhere, not even to an AI company.
+- It searches two ways at once, by meaning and by exact words, and combines the results. In my tests it put the right passage first for all 32 test questions, where meaning-only search managed about 9 in 10.
+- It reads scanned paper documents in English and Hindi, and notices expiry dates for you.
+- Everything is stored encrypted and unlocked with a passkey (your fingerprint or face).
+- It comes as a website and a phone app.
+
+## Why it matters
+
+You get the convenience of an AI assistant for your most private papers without handing them to anyone.`,
     category: "personal",
     role: "Solo build",
     tags: ["Python", "FastAPI", "Ollama", "FAISS", "BM25", "Next.js", "Flutter"],
@@ -144,15 +167,21 @@ export const PROJECTS: P[] = [
   {
     slug: "agriintel",
     title: "AgriIntel",
-    summary: "A live AI assistant for Indian farmers: 4 model tiers on Groq, live weather, RAG answers and 8 Indian languages.",
-    description: `An AI assistant for Indian farmers, built for the Capital One hackathon. It's live, so try it above.
+    summary: "An AI helper for Indian farmers. Ask about your crops in your own language, or send a photo of a sick plant, and get an answer in under a second. It's live, so try it above.",
+    description: `A farmer with a question about a crop disease or the right time to sow often has nobody to ask, and most help online is in English. AgriIntel is an AI assistant built for them, made for the Capital One hackathon. It's live, so you can try it above.
 
-- Answers farming questions in under a second on Groq LPU inference, across 4 model tiers
-- Diagnoses a sick crop from a photo on the top multimodal tier
-- Grounds answers in a crop knowledge base (RAG) and weaves in live local weather
-- Speaks 8 Indian languages: English and Hindi free, 6 regional languages on Pro
-- Enforces free and Pro quotas server-side, with each user's data isolated by Supabase row-level security
-- Runs as Next.js on Vercel and a Dockerised FastAPI on Railway, tested with Jest and pytest`,
+## What I built
+
+- Ask any farming question and get an answer in under a second, using very fast AI hardware with four levels of AI to choose from.
+- Take a photo of a sick plant and it tells you what is likely wrong.
+- Answers come from a library of trusted crop knowledge, not just the AI's memory, and include the live weather where you are.
+- It speaks 8 Indian languages. English and Hindi are free, and 6 regional languages come with Pro.
+- Free and Pro limits are enforced on the server, and each farmer's data is kept private from everyone else.
+- It runs as a real, tested product: a website plus a separate backend service.
+
+## Why it matters
+
+It puts an expert adviser in a farmer's pocket, in their own language, at the moment they need one.`,
     category: "hackathon",
     role: "Builder",
     tags: ["Next.js", "TypeScript", "FastAPI", "Groq", "FAISS", "Supabase", "Docker"],
@@ -169,14 +198,22 @@ export const PROJECTS: P[] = [
   {
     slug: "chalk",
     title: "Chalk",
-    summary: "A budget tracker for Mac and Android with one private, synced database. Know what's left to spend at a glance, even from a widget.",
-    description: `A budget tracker that answers one question fast: how much can I still spend this month?
+    summary: "A budget app that answers one question the moment you open it: how much can I still spend this month?",
+    description: `Most budget apps show you charts of what you have already spent. Chalk answers the question you actually have: how much can I still spend, today and this month?
 
-- Shows what's left, a per-day allowance and a 30-day spend chart the moment it opens
-- Syncs a native Mac app and a native Android app through one private Firebase database within seconds, and keeps working offline
-- Covers category budgets, savings goals, bills, EMIs, credit cards, fuel, trips and occasions in one place
-- Adds home-screen widgets on Android and macOS with one-tap Expense, Split and Fuel buttons
-- Locks with Touch ID on the Mac, reminds you before bills are due, and wraps up each month with insights`,
+## What I built
+
+A native Mac app and a native Android app that share one private database.
+
+- Open it and you instantly see what's left, how much you can spend per day, and your spending over the last 30 days.
+- Add an expense on your phone and it appears on your Mac within seconds. It keeps working offline and catches up later.
+- One place for budgets by category, savings goals, bills, loan payments (EMIs), credit cards, fuel, trips and special occasions.
+- Home-screen widgets on Android and Mac let you log an expense, split a bill or add fuel with one tap.
+- It locks with your fingerprint on the Mac, reminds you before bills are due, and sums up each month for you.
+
+## Why it matters
+
+It makes good money habits effortless: one number to check, and logging takes a single tap.`,
     category: "personal",
     role: "Solo build",
     tags: ["Swift", "WidgetKit", "Android", "Firebase", "Firestore", "JavaScript"],
@@ -190,14 +227,20 @@ export const PROJECTS: P[] = [
   {
     slug: "atlas",
     title: "Atlas",
-    summary: "A personal voice agent for the Mac. Say \"Hey Atlas\" and it answers aloud from a glass panel under the notch.",
-    description: `A voice agent for the Mac, not a chatbot. Still being built.
+    summary: "A voice assistant for the Mac that you talk to like a person. Say \"Hey Atlas\" and it answers out loud. Still being built.",
+    description: `Siri can set a timer, but it rarely feels like talking to someone who knows you. Atlas is my attempt at a real voice assistant for the Mac: one that listens, speaks back and remembers you. It is still being built.
 
-- Answers out loud from a glass panel under the notch when you say "Hey Atlas" or press your own shortcut
-- Runs as one Python package on the standard library, with no paid APIs
-- Ships as a self-contained Atlas.app with Whisper built from source for on-device speech recognition
-- Remembers your name, checks it heard it right, and picks "sir" or "boss" to fit the moment
-- Comes to Android and Windows next`,
+## What I built so far
+
+- Say "Hey Atlas", or press a shortcut you choose, and a small glass panel slides out under the Mac's notch and answers you out loud.
+- Your speech is turned into text on your own Mac, so your voice isn't sent off to a company to be transcribed.
+- It costs nothing to run. There are no paid AI subscriptions behind it.
+- It comes as a normal Mac app you can just open, with everything it needs inside.
+- It remembers your name, checks it heard it correctly, and picks a tone that fits the moment.
+
+## What's next
+
+Android and Windows versions, so the same assistant follows you across devices.`,
     category: "personal",
     role: "Solo build",
     tags: ["Python", "Whisper", "macOS", "Voice"],
@@ -212,14 +255,22 @@ export const PROJECTS: P[] = [
   {
     slug: "stylist",
     title: "Stylist",
-    summary: "A personal AI wardrobe for Android. Snap your clothes, get outfits for any occasion, weather and calendar.",
-    description: `A local-first AI wardrobe for Android: your phone is the database, and Google Drive is only a backup.
+    summary: "A personal stylist in your pocket. Photograph your clothes once, and the app tells you what to wear for any day, event or weather.",
+    description: `Most of us stand in front of a full wardrobe and feel we have nothing to wear. Stylist fixes that. You photograph your clothes once, and the app becomes a stylist that knows everything you own.
 
-- Turns a photo into a clean closet item: cuts out the background (and the white halo product shots leave), then Gemini tags it in about 2 seconds
-- Catches repeats by showing a new item side by side with the one you already own
-- Builds outfits for any occasion ("client presentation", "friend's sangeet") filtered by formality, weather, season, colour clashes and laundry, with rules like "no double denim"
-- Picks today's look on the phone from the time, your calendar and the weather, so it appears instantly
-- Ships as a 3.4 MB APK, with a fallback model for when Gemini is busy`,
+## What I built
+
+An Android app that keeps your wardrobe on your phone, with Google Drive only as a backup.
+
+- Snap a photo of any piece of clothing and it cuts out the background, so it looks like a shop photo, then labels it (type, colour, style) in about 2 seconds.
+- It stops you buying the same thing twice by showing a new item next to the similar one you already own.
+- Ask for an outfit for any occasion, like "client presentation" or "friend's sangeet", and it picks clothes that suit the event, the weather and the season, avoids clashing colours and skips anything in the laundry. It even follows style rules like "no double denim".
+- Every morning it has today's outfit ready, based on the time, your calendar and the weather.
+- The whole app is a tiny 3.4 MB download, and it keeps working when the AI service is busy.
+
+## Why it matters
+
+It is a stylist that knows your actual wardrobe, not a shop trying to sell you new clothes.`,
     category: "personal",
     role: "Solo build",
     tags: ["Kotlin", "Jetpack Compose", "Room", "Gemini"],
@@ -232,13 +283,19 @@ export const PROJECTS: P[] = [
   {
     slug: "digiverify",
     title: "DigiVerify",
-    summary: "Decentralised credential verification: faculty issue, students own and share, employers verify on Ethereum.",
-    description: `Verifies degrees and certificates on the blockchain, so nobody has to email a registrar. A college project with Anikarudy, under a professor.
+    summary: "Prove your degree is real in seconds, without anyone emailing your university. Certificates live on a blockchain where they can't be faked. A college project under a professor.",
+    description: `When you apply for a job, the company often has to email your university to check your degree is real, which can take weeks, and fake certificates still slip through. DigiVerify makes checking instant and forgery-proof. It's a college project I built with Anikarudy, under a professor.
 
-- Lets faculty issue credentials, students own them and choose what to share, and employers request and verify them
-- Stores only credential hashes, wallet addresses and timestamps on Ethereum, never the documents themselves
-- Keeps documents on IPFS so they stay decentralised and tamper-evident
-- Signs everyone in with MetaMask and keeps a full audit trail for every credential`,
+## What we built
+
+- Teachers issue certificates, students own them and choose who to share them with, and employers can request and check them in seconds.
+- Each certificate's unique fingerprint is recorded on a public blockchain, which nobody can secretly edit. The document itself is never put there, so it stays private.
+- The documents are stored on a shared, decentralised network instead of one university server, so no single server holds them and any change would show.
+- Everyone signs in with a crypto wallet instead of a password, and every certificate has a full history of who issued, shared and checked it.
+
+## Why it matters
+
+Students stay in control of their own records, and employers get certainty in seconds instead of weeks.`,
     category: "college",
     role: "Under a professor",
     tags: ["React", "Solidity", "Ethereum", "IPFS", "MetaMask"],
@@ -252,13 +309,19 @@ export const PROJECTS: P[] = [
   {
     slug: "blrms",
     title: "BLRMS",
-    summary: "A blockchain land registry on Ethereum. Every property transfer is verifiable, tamper-resistant and auditable.",
-    description: `A land registry on Ethereum, built during my QuinfoSys internship.
+    summary: "A land registry where every change of ownership is recorded permanently, so property records can't be forged or quietly altered. Built during my internship at QuinfoSys.",
+    description: `Land records are a common target for fraud: forged papers, edited ownership histories and disputes that drag on for years. BLRMS keeps a land registry on a blockchain, where once a sale is recorded nobody can secretly change it. I built it during my internship at QuinfoSys.
 
-- Records every property transfer between registered owners in Solidity smart contracts, so the history can't be altered
-- Lets buyers and sellers sign in with MetaMask and sign each transaction on-chain
-- Keeps land records, ownership documents and full transfer history in an indexed MongoDB store
-- Separates government and private land, with a classification view and wishlist for buyers`,
+## What I built
+
+- Every sale of land between registered owners is recorded on a blockchain, so the full ownership history can't be altered.
+- Buyers and sellers sign each sale with their own digital wallet, like signing a deed, but impossible to forge.
+- Land records, ownership documents and the full history are kept in a fast, searchable database.
+- Government and private land are kept separate, and buyers can browse land by type and save the plots they like.
+
+## Why it matters
+
+Anyone can trust who owns a piece of land, and why, without depending on a single office's paperwork.`,
     category: "work",
     role: "Software Engineer Intern",
     tags: ["Solidity", "Ethereum", "React", "MetaMask", "MongoDB"],
@@ -272,15 +335,21 @@ export const PROJECTS: P[] = [
   {
     slug: "secpay",
     title: "SECPAY",
-    summary: "A secure EV-charging payment platform with ASCON-protected QR codes, a blockchain ledger, and a Shor's-algorithm attack demo.",
-    description: `A secure EV-charging payment platform, built in a team of 5.
+    summary: "A safe way to pay at electric-car charging stations: scan a QR code, charge, pay, and nobody can fake the code or the receipt. Built in a team of 5.",
+    description: `Paying at an electric-vehicle charging station is often clunky, and a QR code is easy to fake: stick a different code on the charger and the money goes to a scammer. SECPAY is a payment system for charging stations that can't be fooled like that. We built it as a team of 5.
 
-- Lets drivers top up a wallet, scan a station's QR code and pay per charging session
-- Protects every QR payload with ASCON lightweight encryption so it can't be forged
-- Writes each payment to SQL and to a hash-chained blockchain ledger for tamper-proof receipts
-- Links refunds and complaints back to the original transaction and the station that owns it
-- Gives station owners their own portal to set rates per kWh and track every session
-- Shows how Shor's algorithm breaks RSA in a separate quantum demo`,
+## What we built
+
+- Drivers top up a wallet, scan the station's QR code and pay for each charging session.
+- Every QR code is protected with lightweight encryption designed for small devices, so a fake one is rejected.
+- Each payment is recorded twice: in a normal database and in a blockchain-style chain where every entry seals the one before it. Nobody can quietly change a receipt afterwards.
+- Refunds and complaints link straight back to the original payment and the station it happened at.
+- Station owners get their own portal to set their prices and see every session.
+- A separate demo shows how a future quantum computer could break RSA, the encryption much of the internet relies on today.
+
+## Why it matters
+
+As more people drive electric, paying to charge has to be as safe as paying at a shop. This shows how to make it so.`,
     category: "college",
     role: "Team of 5",
     tags: ["React", "FastAPI", "ASCON", "Blockchain", "Quantum"],
@@ -294,13 +363,19 @@ export const PROJECTS: P[] = [
   {
     slug: "fog-iot-anomaly-detection",
     title: "Fog IoT Anomaly Detection",
-    summary: "Isolation Forest at the fog layer that flags suspicious IoT transmissions before they reach the cloud.",
-    description: `Catches suspicious IoT traffic at the fog layer, before it reaches the cloud. A college project under a professor.
+    summary: "Smart devices like cameras and sensors can be hijacked. This catches the suspicious ones close to home, before their data reaches the cloud. A college project under a professor.",
+    description: `Smart devices such as cameras, sensors and meters send data all day, and a hacked one can quietly leak data or attack others. Most checking happens far away in the cloud, after the damage is done. This project catches it early, at a "fog" computer that sits between the devices and the cloud. It was a college project under a professor.
 
-- Learns what normal device traffic looks like from metadata: time between messages, number of chunks, total and average chunk size
-- Scores each new transmission with an Isolation Forest and flags anything far from normal
-- Lets the fog node log, inspect, block or alert on suspicious traffic instead of forwarding it
-- Includes an interactive demo that animates chunks flowing from device to fog node to cloud`,
+## What I built
+
+- It learns what normal device traffic looks like: how often messages are sent and how big they are. It never needs to read the private content.
+- Each new message gets a score for how unusual it is, using a method that is good at spotting the odd one out, and anything far from normal is flagged.
+- The fog computer can then log, inspect, block or raise an alert, instead of passing suspicious data along.
+- An interactive demo animates data moving from device to fog computer to cloud, so you can watch a bad message get caught.
+
+## Why it matters
+
+Stopping trouble close to the devices is faster and cheaper than cleaning up in the cloud afterwards.`,
     category: "college",
     role: "Under a professor",
     tags: ["Python", "Scikit-Learn", "Isolation Forest", "IoT"],
@@ -344,11 +419,14 @@ In the chart, every dot is one customer and each colour is a group the program f
   {
     slug: "parson-puzzle",
     title: "ParsonPuzzle",
-    summary: "A Parsons-puzzle tool for learning to code: put scrambled lines of a program back in the right order.",
-    description: `A tool for learning to code with Parsons puzzles. A college project with vaishnavi-894, under a professor.
+    summary: "Learn to code by solving puzzles: the right lines of a program, shuffled, for you to put back in order. A college project under a professor.",
+    description: `A blank screen is the scariest part of learning to code. Parson Puzzle removes it. You get all the right lines of a working program, just shuffled, and your job is to put them back in the right order, like a jigsaw. It's a college project I built with vaishnavi-894, under a professor.
 
-- Gives learners the right lines of a program in the wrong order, and they rebuild the working code
-- Takes the blank-page fear out of programming and focuses practice on logic and structure`,
+## What it does
+
+- Gives learners the lines of a program in the wrong order to rebuild into working code.
+- Lets them practise the logic of programming, what has to happen first and what comes next, without getting stuck on typing and spelling.
+- Makes coding feel like a puzzle to solve instead of a test to fail.`,
     category: "college",
     role: "Under a professor",
     tags: ["Education", "Web"],
@@ -360,12 +438,14 @@ In the chart, every dot is one customer and each colour is a group the program f
   {
     slug: "hotel-management-db",
     title: "Hotel Management Database",
-    summary: "A hotel database on Supabase Postgres with the business rules written as triggers.",
-    description: `A hotel management system for a DBMS course, with the business rules enforced by the database itself.
+    summary: "A hotel's booking and billing system where the rules, like \"never book the same room twice\", are enforced by the database itself. Built for a databases course.",
+    description: `In a hotel, some rules must never be broken: a room can't be booked twice for the same night, and a bill has to add up. Many systems trust the app to remember those rules. In ours, the database enforces them itself, so no bug in the app can break them. We built it for a databases course.
 
-- Models customers, rooms, branches, employees and bills in Supabase Postgres
-- Enforces rules like room availability and billing with constraints and triggers instead of app code
-- Comes with separate customer and manager screens for check-ins, staff bonuses and bills`,
+## What we built
+
+- A database for customers, rooms, hotel branches, staff and bills.
+- Rules such as room availability and billing are built into the database, so it refuses anything that would break them.
+- Separate screens for guests and for managers, covering check-ins, staff bonuses and bills.`,
     category: "college",
     role: "Team",
     tags: ["PostgreSQL", "Supabase", "SQL triggers"],
@@ -379,12 +459,15 @@ In the chart, every dot is one customer and each colour is a group the program f
   {
     slug: "bits-e-shop",
     title: "Bits E-Shop",
-    summary: "An e-commerce site built for the object-oriented programming course.",
-    description: `A bidding marketplace for BITS students, built for the OOP course.
+    summary: "An online marketplace just for BITS students, where you can sell your old books and gadgets to the highest bidder. Built for the object-oriented programming course.",
+    description: `Every semester, students at BITS want to sell old books, gadgets and clothes, and others want to buy them cheaply. Bits E-Shop is a marketplace just for them. We built it for the object-oriented programming course.
 
-- Lets students sign in with their BITS mail and list things to sell
-- Runs live bids on each product, with a My Bids page to track yours
-- Sorts listings into categories like electronics, books, fashion, sports and stationery`,
+## What we built
+
+- Only BITS students can join, by signing in with their college email.
+- Anyone can list something to sell, and buyers bid on it live, like a small auction.
+- A "My Bids" page keeps track of everything you've bid on.
+- Listings are sorted into categories such as electronics, books, fashion, sports and stationery.`,
     category: "college",
     role: "Team",
     tags: ["OOP", "Web"],
