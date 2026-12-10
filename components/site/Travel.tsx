@@ -1,6 +1,7 @@
 import type { Place } from "@/lib/types";
 import { INDIA, INDIA_DOTS, WORLD, WORLD_DOTS } from "@/lib/mapDots";
 import { Counter, Reveal } from "./Motion";
+import { Globe } from "./Globe";
 
 const COUNTRY_ACCENT: Record<string, string> = {
   India: "#ff9933",
@@ -85,6 +86,9 @@ export function Travel({ places, home = "India", instagram }: { places: Place[];
   const abroad = [...byCountry.entries()].filter(([c]) => c !== home);
   const homePlaces = byCountry.get(home) ?? [];
   const photos = places.filter((p) => p.photo);
+  const pinned = places.filter((p) => p.lat != null && p.lng != null);
+  const anchorPlace = homePlaces.find((p) => p.lat != null && /hyderabad/i.test(p.name)) ?? homePlaces.find((p) => p.lat != null);
+  const homeAnchor = { lat: anchorPlace?.lat ?? 21, lng: anchorPlace?.lng ?? 79 };
 
   return (
     <div>
@@ -107,19 +111,27 @@ export function Travel({ places, home = "India", instagram }: { places: Place[];
       {/* maps */}
       <Reveal className="mb-4 grid gap-3 md:grid-cols-5 md:gap-4">
         <div className="relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-ink-2/70 p-4 md:col-span-3 md:p-8">
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-mute">The world · hover a pin</p>
-          <div className="my-auto">
-            <WorldMap places={places} home={home} />
+          <div className="absolute -left-24 -top-24 size-80 rounded-full bg-iris/20 blur-3xl" aria-hidden />
+          <p className="relative mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-mute">The world · drag to spin, tap a country to fly there</p>
+          <div className="relative my-auto">
+            <Globe
+              home={home}
+              homeLat={homeAnchor.lat}
+              homeLng={homeAnchor.lng}
+              pins={pinned.map((p) => ({ name: p.name, country: p.country, lat: p.lat!, lng: p.lng!, color: COUNTRY_ACCENT[p.country] ?? "#d4ff3a" }))}
+              countries={[...byCountry.entries()].map(([country, list]) => {
+                const first = list.find((p) => p.lat != null) ?? homeAnchor;
+                return {
+                  country,
+                  count: list.length,
+                  color: COUNTRY_ACCENT[country] ?? "#d4ff3a",
+                  lat: country === home ? 21 : first.lat!,
+                  lng: country === home ? 79 : first.lng!,
+                };
+              })}
+              fallback={<WorldMap places={places} home={home} />}
+            />
           </div>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5">
-            {[...byCountry.entries()].map(([country, list]) => (
-              <li key={country} className="flex items-center gap-2 text-sm text-fg/80">
-                <span className="size-2 rounded-full" style={{ background: COUNTRY_ACCENT[country] ?? "#d4ff3a", boxShadow: `0 0 10px ${COUNTRY_ACCENT[country] ?? "#d4ff3a"}` }} />
-                {country}
-                <span className="font-mono text-[11px] text-dim">{list.length}</span>
-              </li>
-            ))}
-          </ul>
         </div>
         <div className="relative overflow-hidden rounded-[28px] border border-line bg-ink-2/70 p-4 md:col-span-2 md:p-8">
           <div className="absolute -right-20 -top-20 size-64 rounded-full bg-[#ff9933] opacity-15 blur-3xl" aria-hidden />
