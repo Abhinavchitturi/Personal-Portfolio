@@ -38,10 +38,12 @@ export default async function AchievementsPage() {
           <div className="relative overflow-hidden rounded-[36px] border border-line bg-ink-2 p-8 md:p-14">
             <div className="absolute -right-24 -top-24 size-[420px] rounded-full bg-ember/30 blur-[110px]" aria-hidden />
             <div className="absolute -bottom-32 left-1/3 size-[360px] rounded-full bg-volt/10 blur-[110px]" aria-hidden />
-            <svg viewBox="0 0 64 64" className="absolute -right-10 bottom-[-40px] size-[340px] opacity-[0.12] md:size-[460px]" fill="none" stroke="#ff8a3d" strokeWidth="1.2" aria-hidden>
-              <circle cx="32" cy="32" r="26" />
-              <path d="M6 32h52M32 6v52M13 13c9 8 9 30 0 38M51 13c-9 8-9 30 0 38" />
-            </svg>
+            {spot.category === "sports" && (
+              <svg viewBox="0 0 64 64" className="absolute -right-10 bottom-[-40px] size-[340px] opacity-[0.12] md:size-[460px]" fill="none" stroke="#ff8a3d" strokeWidth="1.2" aria-hidden>
+                <circle cx="32" cy="32" r="26" />
+                <path d="M6 32h52M32 6v52M13 13c9 8 9 30 0 38M51 13c-9 8-9 30 0 38" />
+              </svg>
+            )}
             <div className={spot.image_url ? "relative grid items-center gap-10 md:grid-cols-[1fr_minmax(240px,340px)]" : "relative"}>
             <div>
             <p className="relative flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-volt">
