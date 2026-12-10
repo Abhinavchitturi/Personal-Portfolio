@@ -55,7 +55,6 @@ export const PLACES: { name: string; country: string; lat?: number; lng?: number
 
 /** [title, issuer, date (YYYY-MM), category, description, featured]. Dates from LinkedIn. */
 export const ACHIEVEMENTS = [
-  ["Placed at Hitachi Digital", "Hitachi Digital (formerly GlobalLogic)", "2026-01", "career", "Got placed at GlobalLogic on 14 Jan 2026. GlobalLogic has since become Hitachi Digital.", 1],
   ["State Runner-up, U-14 Basketball", "Representing Rangareddy district", "", "sports", "Played for Rangareddy district at the Under-14 state championship and finished second in the state.", 1, "/images/basketball.jpg"],
   ["PayPal AI Hackathon", "PayPal", "2026-11", "hackathon", "Built ResolveIQ, an AI dispute-investigation workbench wired to PayPal's sandbox: cited case briefs, evidence requests and AI-reviewed rulings. Results are announced on 21 Dec 2026.", 1],
   ["AWS Certified Solutions Architect – Associate", "Amazon Web Services", "2026-09", "certification", "SAA-C03. Designing secure, resilient, cost-aware systems on AWS. Valid until Sep 2029.", 1],
