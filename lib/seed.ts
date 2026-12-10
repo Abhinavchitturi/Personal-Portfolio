@@ -32,12 +32,14 @@ const GH = "https://github.com/Abhinavchitturi";
 /** Places Abhinav has been. Country defaults to India. */
 export const PLACES: { name: string; country: string; lat?: number; lng?: number; photo?: string }[] = [
   { name: "Bali", country: "Indonesia", lat: -8.34, lng: 115.09 },
-  { name: "Australia", country: "Australia", lat: -33.87, lng: 151.21 },
+  { name: "Melbourne", country: "Australia", lat: -37.8136, lng: 144.9631 },
+  { name: "Sydney", country: "Australia", lat: -33.8688, lng: 151.2093 },
   { name: "Singapore", country: "Singapore", lat: 1.35, lng: 103.82 },
   { name: "Malaysia", country: "Malaysia", lat: 3.14, lng: 101.69 },
   { name: "Hyderabad", country: "India", lat: 17.39, lng: 78.49 },
   { name: "BITS Hyderabad", country: "India", lat: 17.55, lng: 78.57 },
   { name: "Delhi", country: "India", lat: 28.61, lng: 77.21 },
+  { name: "Agra", country: "India", lat: 27.18, lng: 78.04 },
   { name: "Bangalore", country: "India", lat: 12.97, lng: 77.59 },
   { name: "Tamil Nadu", country: "India", lat: 13.08, lng: 80.27 },
   { name: "Neyveli", country: "India", lat: 11.6, lng: 79.48 },

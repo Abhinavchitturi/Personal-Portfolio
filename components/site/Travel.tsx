@@ -40,7 +40,9 @@ function WorldMap({ places, home }: { places: Place[]; home: string }) {
     <svg viewBox={`0 0 ${WORLD.w} ${WORLD.h}`} className="h-auto w-full" role="img" aria-label={`World map with ${abroad.length + 1} countries visited`}>
       <path d={WORLD_DOTS} stroke="#f3f1ec" strokeOpacity={0.16} strokeWidth={4.2} strokeLinecap="round" fill="none" />
       {homeCenter &&
-        abroad.map((p) => {
+        abroad
+          .filter((p, i) => abroad.findIndex((q) => q.country === p.country) === i)
+          .map((p) => {
           const to = project(WORLD, p.lat!, p.lng!);
           const mx = (homeCenter.x + to.x) / 2;
           const my = Math.min(homeCenter.y, to.y) - 60;

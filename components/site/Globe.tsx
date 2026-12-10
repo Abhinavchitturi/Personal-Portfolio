@@ -24,12 +24,14 @@ function project(lat: number, lng: number, phi: number, theta: number, scale: nu
   const la = (lat * Math.PI) / 180;
   const lo = (lng * Math.PI) / 180 - Math.PI;
   const c0 = Math.cos(la);
-  const p = [-c0 * Math.cos(lo), Math.sin(la), c0 * Math.sin(lo)];
+  // cobe draws the globe at radius 0.8 and lifts markers by markerElevation (0.01)
+  const R = 0.81;
+  const p = [-c0 * Math.cos(lo) * R, Math.sin(la) * R, c0 * Math.sin(lo) * R];
   const ct = Math.cos(theta), st = Math.sin(theta), cp = Math.cos(phi), sp = Math.sin(phi);
   const x = cp * p[0] + sp * p[2];
   const y = sp * st * p[0] + ct * p[1] - cp * st * p[2];
   const depth = -sp * ct * p[0] + st * p[1] + cp * ct * p[2];
-  return { x: (x * scale + 1) / 2, y: (-y * scale + 1) / 2, front: depth > 0.05 };
+  return { x: (x * scale + 1) / 2, y: (-y * scale + 1) / 2, front: depth > 0.04 };
 }
 
 /** A dot-matrix 3D globe: drag to spin, pinch or use the buttons to zoom, tap a country to fly there. */
@@ -108,8 +110,9 @@ export function Globe({ pins, countries, home, homeLat, homeLng, fallback }: { p
         glowColor: [0.16, 0.13, 0.24],
         scale: state.current.scale,
         markers: markersAt(state.current.scale),
+        // one trip line per country abroad; other cities in that country are just dots
         arcs: pins
-          .filter((p) => p.country !== home)
+          .filter((p, i) => p.country !== home && pins.findIndex((q) => q.country === p.country) === i)
           .map((p) => ({ from: [homeLat, homeLng] as [number, number], to: [p.lat, p.lng] as [number, number], color: rgb(p.color) })),
         arcColor: [0.83, 1, 0.23],
         arcWidth: 0.6,
