@@ -51,6 +51,7 @@ export const PLACES: { name: string; country: string; lat?: number; lng?: number
   { name: "Lavasa", country: "India", lat: 18.41, lng: 73.51 },
   { name: "Lonavala", country: "India", lat: 18.75, lng: 73.41 },
   { name: "Imagica", country: "India", lat: 18.81, lng: 73.29 },
+  { name: "Mahabaleshwar", country: "India", lat: 17.92, lng: 73.66 },
   { name: "Parli Vaijnath", country: "India", lat: 18.85, lng: 76.53 },
   { name: "Tirupati", country: "India", lat: 13.63, lng: 79.42 },
   { name: "Talakona", country: "India", lat: 13.81, lng: 79.21 },
